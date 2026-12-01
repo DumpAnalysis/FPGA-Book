@@ -1,0 +1,11 @@
+loose.log: exit 0
+loose.v:3: warning: implicit definition of wire 'sampl'.
+loose.v:4: warning: implicit definition of wire 'sample'.
+strict.log: exit 4
+strict.v:4: error: Net sampl is not defined in this context.
+strict.v:4: error: Output port expression must support a continuous assignment.
+strict.v:4:      : Port 2 (o) of leaf is connected to top.sampl
+strict.v:5: error: Unable to bind wire/reg/memory `sample' in `top'
+strict.v:5: error: Failed to elaborate input port 'i' expression (sample) in instance top.u1 of module: leaf.
+4 error(s) during elaboration.
+fixed.log: exit 0

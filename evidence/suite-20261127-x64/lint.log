@@ -1,0 +1,10 @@
+lint-logic.log: exit 0
+logic4 (logic): 0 warning headings
+lint-healthy.log: exit 0
+%Warning-WIDTHTRUNC: rtl/uart_tx.v:22:23: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.
+%Warning-WIDTHTRUNC: rtl/uart_tx.v:27:19: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's SUB generates 32 bits.
+uart_tx (healthy): 2 warning headings
+lint-altered.log: exit 0
+%Warning-WIDTHTRUNC: build/inspect-rtl/uart_altered.v:22:23: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's ADD generates 32 bits.
+%Warning-WIDTHTRUNC: build/inspect-rtl/uart_altered.v:27:19: Operator ASSIGNDLY expects 3 bits on the Assign RHS, but Assign RHS's ADD generates 32 bits.
+uart_tx (altered): 2 warning headings

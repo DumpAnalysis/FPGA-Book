@@ -1,0 +1,5 @@
+VCD info: dumpfile wave.vcd opened for output.
+OBS io 48 LED patterns passed
+OBS io UART=4f 4b 0a
+PASS io 24 switches, five buttons, 16 glyphs, scan blanking, CPU=000f
+sim/io_tb.v:151: $finish called at 64040000 (1ps)

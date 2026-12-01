@@ -1,0 +1,90 @@
+ARM64 laboratory checks
+
+Checked 29 November 2026. The execution host was x86-64 Linux. QEMU
+user-mode emulation ran the AArch64 Linux FPGA tools and cross-compiler.
+Host Bash and Python drove the labs. To dispatch the ARM executables,
+local launch wrappers passed their ELF loader and binary to QEMU.
+The HDL, constraints, firmware inputs and lab.py came from the companion.
+The reader on a Windows ARM64 laptop uses ordinary WSL2 and the published
+archive. The emulator was part of this verification setup only.
+
+Tool identity
+
+oss-cad-suite-linux-arm64-20261127.tgz
+SHA-256  16945784d677c0826afb1f8c4cb66d38665cd275dd4ff89e64816fc8b930edf7
+qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1+b1)
+Icarus Verilog version 14.0 (devel) (s20260301-1293-g24acba16b-dirty)
+Yosys 0.71+134 (git sha1 f960e9729, Release, GNU /usr/bin/aarch64-linux-gnu-g++ 15.2.0)
+"nextpnr-ice40" -- Next Generation Place and Route (Version nextpnr-0.11.1-132-gb4faf934)
+Z3 version 4.15.5 - 64 bit
+Ubuntu 24.04 arm64 gcc-riscv64-unknown-elf 13.2.0 and binutils 2.42
+
+python3 lab.py sim all
+
+PASS logic 1024 input combinations
+PASS tick periods 1 and 3
+PASS button rejects bounce and counts one press
+PASS detector overlap and valid filtering
+PASS elastic held sums, replaced and drained
+PASS fifo ordering, boundaries, stalls and wrap
+PASS capture chronology 03 04 05 06 and empty trigger
+PASS uart A6 00 FF center-sampled, 8N1
+PASS scope serial=345634 capture frozen
+PASS fabric byte lanes, MMIO, backpressure and first-fault address
+PASS soc LED=0f serial=4f 4b 0a
+PASS trace 47 retirements
+The complete default retire.csv matched evidence/soc-baseline.csv byte for byte.
+
+python3 lab.py fault NAME
+
+FAIL tick edge=1 p3=0 p1=0
+DETECTED tick
+FAIL uart wanted=a6 got=fe stop=1
+DETECTED uart
+FAIL soc LED wanted=0f got=05
+DETECTED firmware
+FAIL soc trap=0 bus_fault=1 first_bad=10001000
+DETECTED address
+
+python3 lab.py gates
+
+PASS gates 100 RTL and mapped samples
+
+python3 lab.py formal
+
+prove status  PASS 0 4
+cover status  PASS 0 2
+
+python3 lab.py build BOARD DESIGN
+
+Seed 1. Each Fmax value in MHz is a routing estimate.
+icestick-blink  32220 bytes
+  Clock clk$SB_IO_IN_$glb_clk, constraint 12.000, Fmax 164.501, logic cells 42/1280
+  SHA-256  24da7801f06c7f6de775fbf74ed2c54f70ec137468a16cd0b8ff32a01bd54b53
+cu-blink  135100 bytes
+  Clock design_core.clk, constraint 25.000, Fmax 151.906, logic cells 45/7680
+  SHA-256  5a7312a91f088889c5831fbaab2bf353459a8d8c96c0f7fd100d0391a0745398
+cu-soc  135100 bytes
+  Clock design_core.clk, constraint 25.000, Fmax 72.812, logic cells 3554/7680
+  SHA-256  3e422ef4de9c8fc32f826c408d850edf44b5c0367cf5d0ea105e32006406cbc5
+
+python3 lab.py synth-au soc
+
+Yosys wrote the 7-series mapped netlist. This checks synthesis.
+
+RISC-V firmware
+
+python3 firmware/build.py asm
+  image.bin  68 bytes
+  firmware.hex SHA-256  a8702e5fa90077231644f5a259291448d648b698ac7d891b82c828106cc07cd8
+python3 firmware/build.py c
+  image.bin  132 bytes
+  firmware.hex SHA-256  a2f3ffaeadaf7d47e46b0986a3322c76d128c70fede79a55756b1a2487d33af0
+The assembly word image matched firmware/bringup.hex.
+readelf on the C image reported ELF32, machine RISC-V and entry point 0x0.
+python3 lab.py sim soc --image build/firmware-c/firmware.hex
+PASS soc LED=0f serial=4f 4b 0a
+
+Windows, WSL2 integration, the WSL VS Code connection, WSLg, USB board
+programming and Vivado implementation need local checks on the stated host.
+Existing evidence files and prebuilt binaries retain the original x86-64 results.

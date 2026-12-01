@@ -1,0 +1,42 @@
+
+build/firmware-c/image.elf:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+00000000 <_start>:
+   0:	00000117          	auipc	x2,0x0
+   4:	40010113          	addi	x2,x2,1024 # 400 <__stack_top>
+   8:	00000297          	auipc	x5,0x0
+   c:	07c28293          	addi	x5,x5,124 # 84 <total>
+  10:	00000317          	auipc	x6,0x0
+  14:	07830313          	addi	x6,x6,120 # 88 <__bss_end>
+  18:	00628863          	beq	x5,x6,28 <_start+0x28>
+  1c:	0002a023          	sw	x0,0(x5)
+  20:	00428293          	addi	x5,x5,4
+  24:	ff5ff06f          	jal	x0,18 <_start+0x18>
+  28:	00000097          	auipc	x1,0x0
+  2c:	00c080e7          	jalr	x1,12(x1) # 34 <main>
+  30:	0000006f          	jal	x0,30 <_start+0x30>
+
+00000034 <main>:
+  34:	00100793          	addi	x15,x0,1
+  38:	000005b7          	lui	x11,0x0
+  3c:	00600613          	addi	x12,x0,6
+  40:	08458713          	addi	x14,x11,132 # 84 <total>
+  44:	00072683          	lw	x13,0(x14)
+  48:	00f686b3          	add	x13,x13,x15
+  4c:	00d72023          	sw	x13,0(x14)
+  50:	00178793          	addi	x15,x15,1
+  54:	fec796e3          	bne	x15,x12,40 <main+0xc>
+  58:	00072703          	lw	x14,0(x14)
+  5c:	100007b7          	lui	x15,0x10000
+  60:	00000513          	addi	x10,x0,0
+  64:	00e7a023          	sw	x14,0(x15) # 10000000 <__stack_top+0xffffc00>
+  68:	04f00713          	addi	x14,x0,79
+  6c:	00e7a223          	sw	x14,4(x15)
+  70:	04b00713          	addi	x14,x0,75
+  74:	00e7a223          	sw	x14,4(x15)
+  78:	00a00713          	addi	x14,x0,10
+  7c:	00e7a223          	sw	x14,4(x15)
+  80:	00008067          	jalr	x0,0(x1)

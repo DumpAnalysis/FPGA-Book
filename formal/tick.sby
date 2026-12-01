@@ -1,0 +1,19 @@
+[tasks]
+prove
+cover
+
+[options]
+prove: mode prove
+cover: mode cover
+depth 12
+
+[engines]
+smtbmc z3
+
+[script]
+read -formal tick.v
+chparam -set PERIOD 3 tick
+prep -top tick
+
+[files]
+../rtl/tick.v

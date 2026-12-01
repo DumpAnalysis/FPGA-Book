@@ -1,0 +1,6 @@
+VCD info: dumpfile wave.vcd opened for output.
+OBS io 48 LED patterns passed
+OBS io UART=4f 4b 0a
+FAIL io CPU display wanted=000f got=0005
+sim/io_tb.v:148: $finish called at 64040000 (1ps)
+DETECTED io-firmware

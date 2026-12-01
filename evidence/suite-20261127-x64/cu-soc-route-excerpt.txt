@@ -1,0 +1,4 @@
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:    3554/   7680    46%
+Info: Max frequency for clock 'design_core.clk': 70.06 MHz (PASS at 25.00 MHz)
+Info: Max frequency for clock 'design_core.clk': 72.81 MHz (PASS at 25.00 MHz)

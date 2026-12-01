@@ -1,0 +1,3 @@
+Info: 	         ICESTORM_LC:    3558/   1280   277%
+Info: 	        ICESTORM_RAM:       2/     16    12%
+ERROR: Unable to place cell 'design_core.system_design.system.cpu.pcpi_rs1_SB_DFFE_Q_10_D_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_I3_SB_LUT4_O_2_I3_SB_LUT4_O_I3_SB_LUT4_O_2_LC', no BELs remaining to implement cell type 'ICESTORM_LC'

@@ -1,0 +1,18 @@
+fault-address   FAIL soc trap=0 bus_fault=1 first_bad=10001000
+fault-firmware   FAIL soc LED wanted=0f got=05
+fault-tick   FAIL tick edge=1 p3=0 p1=0
+fault-uart   FAIL uart wanted=a6 got=fe stop=1
+gates-tick   PASS gates 100 RTL and mapped samples
+sim-button   PASS button rejects bounce and counts one press
+sim-capture   PASS capture chronology 03 04 05 06 and empty trigger
+sim-detector   PASS detector overlap and valid filtering
+sim-elastic   PASS elastic held sums, replaced and drained
+sim-fabric   PASS fabric byte lanes, MMIO, backpressure and first-fault address
+sim-fifo   PASS fifo ordering, boundaries, stalls and wrap
+sim-logic   PASS logic 1024 input combinations
+sim-scope   PASS scope serial=345634 capture frozen
+sim-soc   PASS soc LED=0f serial=4f 4b 0a
+sim-tick   PASS tick periods 1 and 3
+sim-uart   PASS uart A6 00 FF center-sampled, 8N1
+sim-io   PASS io 24 switches, five buttons, 16 glyphs, scan blanking, CPU=000f
+fault-io-firmware   FAIL io CPU display wanted=000f got=0005

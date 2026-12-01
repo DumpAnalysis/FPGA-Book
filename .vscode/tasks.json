@@ -1,0 +1,175 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "FPGA: simulate all",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/tools/task.sh",
+        "sim",
+        "all"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "tools\\task.cmd",
+          "sim",
+          "all"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FPGA: simulate SoC",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/tools/task.sh",
+        "sim",
+        "soc"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "tools\\task.cmd",
+          "sim",
+          "soc"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FPGA: simulate Io V2",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/tools/task.sh",
+        "sim",
+        "io"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "tools\\task.cmd",
+          "sim",
+          "io"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FPGA: inject firmware fault",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/tools/task.sh",
+        "fault",
+        "firmware"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "tools\\task.cmd",
+          "fault",
+          "firmware"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FPGA: build iCEstick heartbeat",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/tools/task.sh",
+        "build",
+        "icestick",
+        "blink"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "tools\\task.cmd",
+          "build",
+          "icestick",
+          "blink"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FPGA: build Cu V2 scope",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/tools/task.sh",
+        "build",
+        "cu",
+        "scope"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "tools\\task.cmd",
+          "build",
+          "cu",
+          "scope"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "FPGA: prove and cover tick",
+      "type": "process",
+      "command": "bash",
+      "args": [
+        "${workspaceFolder}/tools/task.sh",
+        "formal"
+      ],
+      "windows": {
+        "command": "cmd.exe",
+        "args": [
+          "/d",
+          "/c",
+          "tools\\task.cmd",
+          "formal"
+        ]
+      },
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

@@ -1,0 +1,52 @@
+Linux x86-64, 6.18.64
+Python 3.11.6
+Yosys 0.71+134 (git sha1 f960e9729, Release, Clang /usr/bin/clang++ 21.1.8)
+"nextpnr-ice40" -- Next Generation Place and Route (Version nextpnr-0.11.1-132-gb4faf934)
+Icarus Verilog version 14.0 (devel) (s20260301-1293-g24acba16b-dirty)
+Verilator 5.055 devel rev v5.054-410-g43872a413 (mod)
+SBY v0.71-7-gb21f778
+Z3 version 4.15.5 - 64 bit
+
+Command: python3 lab.py sim all
+PASS logic 1024 input combinations
+PASS tick periods 1 and 3
+PASS button rejects bounce and counts one press
+PASS detector overlap and valid filtering
+PASS elastic held sums, replaced and drained
+PASS fifo ordering, boundaries, stalls and wrap
+PASS capture chronology 03 04 05 06 and empty trigger
+PASS uart A6 00 FF center-sampled, 8N1
+PASS scope serial=345634 capture frozen
+PASS fabric byte lanes, MMIO, backpressure and first-fault address
+PASS soc LED=0f serial=4f 4b 0a
+PASS trace 47 retirements
+OBS io 48 LED patterns passed
+OBS io UART=4f 4b 0a
+PASS io 24 switches, five buttons, 16 glyphs, scan blanking, CPU=000f
+FAIL tick edge=1 p3=0 p1=0
+DETECTED tick
+FAIL uart wanted=a6 got=fe stop=1
+DETECTED uart
+FAIL soc LED wanted=0f got=05
+DETECTED firmware
+FAIL soc trap=0 bus_fault=1 first_bad=10001000
+DETECTED address
+FAIL io CPU display wanted=000f got=0005
+DETECTED io-firmware
+
+PASS gates 100 RTL and mapped samples
+prove: PASS 0 0
+cover: PASS 0 0
+intentional faulty proof: FAIL 2 0
+SBY 11:15:51 [result] engine_0.induction: ##   0:00:00  Assert failed in tick: tick.v:33.17-33.62 (_witness_.check_tick_v_33_assert_51)
+SBY 11:15:51 [result] engine_0.basecase: ##   0:00:00  BMC failed!
+SBY 11:15:51 [result] engine_0.basecase: ##   0:00:00  Assert failed in tick: tick.v:33.17-33.62 (_witness_.check_tick_v_33_assert_51)
+reference       PASS      42 packed cells, estimated 164.50 MHz
+impossible-pin  REJECTED  package pin 999
+tight-clock     REJECTED  500 MHz timing constraint
+swapped-leds    PASS      42 packed cells, estimated 164.50 MHz
+PASS EDA experiments
+FAIL io walking one wanted=000001 got=000081
+
+Commands: python3 lab.py synth-au {blink,serial,scope,soc,io} (one design per command)
+All five Yosys 7-series mappings completed.

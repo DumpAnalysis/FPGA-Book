@@ -1,0 +1,20 @@
+[*] GTKWave signal list. Pass the VCD as the first command-line argument.
+[timestart] 0
+@28
+tb.clk
+@22
+tb.dip[23:0]
+@22
+tb.leds[23:0]
+@22
+tb.buttons[4:0]
+@22
+tb.dut.held[4:0]
+@22
+tb.dut.pressed[4:0]
+@22
+tb.select_n[3:0]
+@22
+tb.segments[7:0]
+@22
+tb.base_led[7:0]

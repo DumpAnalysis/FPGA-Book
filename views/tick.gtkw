@@ -1,0 +1,12 @@
+[*] GTKWave signal list. Pass the VCD as the first command-line argument.
+[timestart] 0
+@28
+tb.clk
+@28
+tb.reset
+@22
+tb.dut.count[1:0]
+@28
+tb.p3
+@28
+tb.p1

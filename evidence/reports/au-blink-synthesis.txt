@@ -1,0 +1,43 @@
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        | 
+       65 top
+        2 $paramod$5b93b0ee163928b1e012e54da1a23d96e69ba6d6\demo
+       42   $paramod\tick\PERIOD=s32'00000000101111101011110000100000
+        6 release_reset
+
+        +----------Count including submodules.
+        | 
+       94 wires
+      146 wire bits
+       23 public wires
+       60 public wire bits
+       14 ports
+       28 port bits
+        - memories
+        - memory bits
+        - processes
+       65 cells
+        2   BUFG
+        6   CARRY4
+        4   FDCE
+       26   FDRE
+        2   IBUF
+        4   INV
+        6   LUT2
+        1   LUT4
+        1   LUT5
+        3   LUT6
+        1   MMCME2_BASE
+        9   OBUF
+        2 submodules
+        1   $paramod$5b93b0ee163928b1e012e54da1a23d96e69ba6d6\demo
+        1   release_reset
+
+14. Executing JSON backend.
+
+Warnings: 3 unique messages, 6 total
+End of script. Logfile hash: 4083fcedd5, time: 3.70s, user: 2.62s, system: 0.95s, MEM: 148.07 MB peak
+Yosys 0.71 (git sha1 b4c586fd3, Release, GNU /usr/local/bin/c++ 14.2.1)
+Time spent: 48% 36x read_verilog (1 sec), 13% 1x synth_xilinx (0 sec), ...

@@ -1,0 +1,48 @@
+EDA heartbeat study
+29 November 2026
+
+The native x86-64 Linux run used Icarus 13.0, Yosys 0.71 and nextpnr-ice40 0.11.1.
+The ARM64 Linux binaries from the 2026-11-27 OSS CAD Suite ran via QEMU user-mode emulation
+on an x86-64 Linux host. Full ARM tool versions appear in ../arm64-checks.txt.
+Both runs simulated the tick and synthesized an Au blink netlist. The iCEstick was
+routed and packed. Native Windows, WSL integration, Au Vivado implementation and
+physical programming were outside these checks.
+
+Native x64 Linux
+PASS tick periods 1 and 3
+Mapped netlist  SHA-256 5ebac9e1f44952a0e4996d8da32d74039c7b719bb3435d8971120d1b9b15e9e4
+LED outputs     led[1] = 1, led[0] = net 3
+Mapped cells    35 SB_LUT4, 21 SB_CARRY
+reference       PASS      42 packed cells, estimated 164.50 MHz
+impossible-pin  REJECTED  package pin 999
+tight-clock     REJECTED  500 MHz timing constraint
+swapped-leds    PASS      42 packed cells, estimated 164.50 MHz
+PASS EDA experiments
+Stock iCEstick BIN: 32220 bytes
+BIN SHA-256 24da7801f06c7f6de775fbf74ed2c54f70ec137468a16cd0b8ff32a01bd54b53
+ERROR: package does not have a pin named '999' (on line 3)
+ERROR: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 164.50 MHz (FAIL at 500.00 MHz)
+Au blink: Yosys 7-series netlist with MMCME2_BASE.
+
+Emulated Linux ARM64
+PASS tick periods 1 and 3
+Mapped netlist  SHA-256 712c42475a83417ba3e37006691c4259e9d63ca249e2ee00376fbe90134b3072
+LED outputs     led[1] = 1, led[0] = net 3
+Mapped cells    35 SB_LUT4, 21 SB_CARRY
+reference       PASS      42 packed cells, estimated 164.50 MHz
+impossible-pin  REJECTED  package pin 999
+tight-clock     REJECTED  500 MHz timing constraint
+swapped-leds    PASS      42 packed cells, estimated 164.50 MHz
+PASS EDA experiments
+Stock iCEstick BIN: 32220 bytes
+BIN SHA-256 24da7801f06c7f6de775fbf74ed2c54f70ec137468a16cd0b8ff32a01bd54b53
+ERROR: package does not have a pin named '999' (on line 3)
+ERROR: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 164.50 MHz (FAIL at 500.00 MHz)
+Au blink: Yosys 7-series netlist with MMCME2_BASE.
+
+The 35 LUT4s, 21 carries, and 42 physical logic cells count different objects.
+Only the final routed clock estimate is quoted. Native critical path contributions (ns):
+clk-to-q 0.540, combinational logic 1.393, routing 4.046, setup 0.100; total 6.079.
+Netlist hashes identify the exact runs. Mapped JSON can carry source paths and tool metadata.
+A reference and a swapped-pin run on the same host used the same input netlist.
+With exchanged LED pins the predicted physical roles exchange. No physical LED observation is claimed.

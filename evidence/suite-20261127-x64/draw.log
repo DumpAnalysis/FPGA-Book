@@ -1,0 +1,6 @@
+draw-rtl.log: exit 0
+dot-rtl.log: exit 0
+build/inspect-rtl/rtl.svg
+draw-mapped.log: exit 0
+dot-mapped.log: exit 0
+build/inspect-rtl/mapped.svg
