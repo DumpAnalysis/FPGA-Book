@@ -8,7 +8,7 @@ PolyForm Strict License 1.0.0 reproduced below.
 
 Dmitry Vostokov grants the following additional permission. For private,
 noncommercial use, you may edit the first-party files and create new works
-based on them as required by a lab task in this book. This covers
+based on them as required by a lab task in the book. This covers
 exercises, experiments, extensions, and individual lab steps. This
 includes changes made to local working copies by the lab scripts.
 Redistribution of the author’s material, including in modified copies or
