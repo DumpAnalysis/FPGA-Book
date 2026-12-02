@@ -6,13 +6,14 @@ makes its original HDL, firmware, scripts, exercises, testbenches,
 documentation, and other original project material available under the
 PolyForm Strict License 1.0.0 reproduced below.
 
-The standard license permits noncommercial use and reserves modification
-and redistribution rights. Dmitry Vostokov grants the following separate
-permission for the FPGA-Book companion: readers may make the private,
-noncommercial changes to the first-party files required to carry out the
-book’s exercises, including changes in local copies produced by the lab
-scripts. The additional permission does not grant redistribution rights.
-For commercial use or other permissions, contact the author.
+Dmitry Vostokov grants the following additional permission. For private,
+noncommercial use, you may edit the first-party files and create new works
+based on them as required by a lab task in this book. This covers
+exercises, experiments, extensions, and individual lab steps. This
+includes changes made to local working copies by the lab scripts.
+Redistribution of the author’s material, including in modified copies or
+new works, requires separate permission. For commercial use or other
+permissions, contact the author.
 
 Third-party components retain their own licenses. The bundled PicoRV32
 core and its contributions to derived artifacts remain covered by the ISC

@@ -81,4 +81,4 @@ The [Cu blink cross-platform check](evidence/cu-blink-recheck.md) gives the meas
 
 ## License
 
-Original companion material uses the [PolyForm Strict License 1.0.0](LICENSE.md). The author also permits private, noncommercial changes to first-party files required by the book’s exercises. This additional permission does not grant redistribution rights. The bundled PicoRV32 core retains its [ISC License](vendor/COPYING).
+The [PolyForm Strict License 1.0.0](LICENSE.md) applies to the original companion material. Dmitry Vostokov grants readers additional permission. For private, noncommercial use, you may edit the first-party files and create new works based on them as required by a lab task in this book. This covers exercises, experiments, extensions, and individual lab steps. Redistribution of the author’s material, including in modified copies or new works, requires separate permission. The bundled PicoRV32 core retains its [ISC License](vendor/COPYING).
