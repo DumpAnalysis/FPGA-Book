@@ -18,3 +18,5 @@ The separate [ARM64 checks](arm64-checks.txt) used the 27 November 2026 Linux AR
 The separate [Io V2 evidence](io-v2/README.md) covers the additional panel regression, the panel firmware mutation, Cu builds on two host architectures and an Au 7-series synthesis. It identifies the matching Cu reference BIN and the waveform behind the chapter figures.
 
 [Installed Linux x64 suite and review experiments](suite-20261127-x64/README.md) records all eight native builds, the per-board SHA-256 comparisons and the additional source inspection exercises.
+
+[Cu blink with both Linux tool archives](cu-blink-recheck.md) compares the two routers, repeats the same seed and cross-checks both packers.

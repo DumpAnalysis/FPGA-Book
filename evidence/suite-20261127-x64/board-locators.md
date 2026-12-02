@@ -7,3 +7,5 @@ All views are from the component side, with the USB connector on the left. The l
 - Au V2: the corresponding schematic and assembly model give the same physical order and button location. [Schematic](https://cdn.alchitry.com/docs/Au-V2/AuSchematic.pdf), [assembly model](https://cdn.alchitry.com/docs/Au-V2/Au.step).
 
 In each vendor STEP assembly the component origins for LED2 through LED9 have x = 52.5 mm and y = 33.5, 31.5, 29.5, 27.5, 25.5, 23.5, 21.5 and 19.5 mm. S1 has x = 51.5 mm and y = 12.5 mm. The USB-C connector has x = 8.1 mm and y = 34.85 mm. The logical LED0 is therefore the farthest from the reset button and LED7 the nearest. The USB-side orientation agrees with the top views at the two product pages. These are document and geometry checks. Use the physical exercises to confirm the unit on the bench.
+
+For the iCEstick bench record on both native Windows and WSL2, photograph the component side with USB left. Check the predicted D1 position above D5 and D2 to the right of D5, then record which LED blinks and which stays lit after a cold start.

@@ -7,7 +7,9 @@
 
 Run these commands from the folder containing lab.py unless a command changes the directory. The book’s opening primers introduce electronics and waveforms.
 
-The companion address is [github.com/DumpAnalysis/FPGA-Book](https://github.com/DumpAnalysis/FPGA-Book). Extract FPGA_Development_Companion.zip, install Python, VS Code and OSS CAD Suite, then run sim logic. A PASS line establishes that the simulator can execute a design without a board. On an x64 Windows 11 laptop, choose native Windows or Ubuntu in WSL2. On a Windows 11 ARM64 laptop, install the Windows Arm64 edition of VS Code and run the Linux tools in ARM64 Ubuntu. Add each remaining tool when the corresponding experiment needs it.
+Get the companion from [DumpAnalysis/FPGA-Book](https://github.com/DumpAnalysis/FPGA-Book). Use the clone command in the Windows or WSL2 instructions below. In a browser, choose **Code → Download ZIP** and extract `FPGA-Book-main`. You can rename this directory `fpga-labs` to use the paths in this guide. A separate edition ZIP supplied with the book already contains `fpga-labs`. The project root is the directory containing `lab.py`, `rtl` and `.vscode`.
+
+Install Python, VS Code and the suite, then run `sim logic`. Its PASS line establishes the simulator works before you connect a board. On an x64 Windows 11 laptop, choose native Windows or Ubuntu in WSL2. On a Windows 11 ARM64 laptop, use Windows Arm64 VS Code and ARM64 Ubuntu in WSL2.
 
 ## Choose the installation you need
 
@@ -76,7 +78,15 @@ Check for C:\eda\oss-cad-suite\environment.bat and its bin directory. If you cho
 
 [All release assets](https://github.com/YosysHQ/oss-cad-suite-build/releases)   /   [Publisher's installation guide](https://github.com/YosysHQ/oss-cad-suite-build#installation)
 
-In Explorer, extract the companion into C:\fpga. Find the folder containing lab.py, rtl and .vscode. The examples use C:\fpga\fpga-labs. If your download has an extra enclosing folder, use the path to the folder containing lab.py. Run the following in one Windows Command Prompt.
+For a new clone in Windows Command Prompt, install [Git for Windows](https://git-scm.com/install/windows), open a new prompt and run the first block below. If you already extracted the edition ZIP into C:\fpga, skip to the second block. For GitHub’s ZIP, rename the extracted folder containing `lab.py` from `FPGA-Book-main` to `fpga-labs`.
+
+```bat
+if not exist C:\fpga mkdir C:\fpga
+cd /d C:\fpga
+git clone https://github.com/DumpAnalysis/FPGA-Book.git fpga-labs
+```
+
+Activate the suite and run the first lab in that same Command Prompt.
 
 ```
 cd /d C:\fpga\fpga-labs
@@ -123,12 +133,20 @@ In Ubuntu, uname -m identifies the Linux machine architecture and dpkg reports t
 uname -m
 dpkg --print-architecture
 sudo apt update
-sudo apt install python3 unzip file
+sudo apt install python3 unzip file git
 python3 --version
 mkdir -p ~/Downloads ~/tools ~/src
 ```
 
-In Windows Explorer, enter the address below with your Linux username and distribution name. Copy the matching Linux tool archive into Downloads. Copy the project folder containing lab.py into src and name it fpga-labs. Check that ~/src/fpga-labs/lab.py exists in Ubuntu. Store host-specific tools separately when you copy a project between laptops.
+For a new working copy in either Ubuntu architecture, use the commands below. For an existing edition download, copy its `fpga-labs` folder under `~/src`. For a GitHub ZIP, copy `FPGA-Book-main` there and rename it `fpga-labs`.
+
+```bash
+cd ~/src
+git clone https://github.com/DumpAnalysis/FPGA-Book.git fpga-labs
+ls fpga-labs/lab.py
+```
+
+In Windows Explorer the following address opens your Linux home. Substitute your distribution name and username. Copy the matching Linux tool archive into Downloads.
 
 ```
 \\wsl.localhost\Ubuntu-24.04\home\USER
@@ -197,7 +215,7 @@ python3 lab.py build cu blink
 sha256sum build/cu-blink/design.bin
 ```
 
-In the ARM64 check, Cu blink used 45 logic cells at a 25 MHz constraint. The x64 reference in Chapter 24 also used 45 cells, but its BIN had a different digest. The runs used different tool revisions. Expect identical hashes when you copy a file. When you rebuild, compare the inputs, tool versions, timing and board behavior as well.
+With the 27 November suite, two seed-1 builds on each platform produced 45 packed logic cells against the 25 MHz target. Native Linux x64 reported 154.37 MHz and emulated Linux ARM64 reported 151.91 MHz. Both platforms reported Yosys revision `f960e9729` and nextpnr revision `b4faf934`. Routing either mapped netlist with the x64 executable reproduced the first image. Routing either with the ARM64 executable reproduced the second. Both packers agreed on each routed design. [Commands, digests and crossover results](evidence/cu-blink-recheck.md).
 
 If the shell finds yosys but starting it gives “Exec format error”, compare uname -m with the file result. An x86-64 executable on an aarch64 system points to the wrong archive or PATH. If command -v finds no launcher, source the environment in this terminal. If the ELF matches but reports a missing loader or library, check the extraction and Ubuntu release before changing the RTL.
 
@@ -365,7 +383,7 @@ The shared Verilog source and an independent checker are what make a simulator c
 
 | First failed check | Evidence to collect before changing anything |
 | --- | --- |
-| Python reports that lab.py is missing | Show the present directory and its files. Open the extracted fpga-labs folder that contains lab.py. |
+| Python reports that lab.py is missing | Show the present directory and its files. Open the project folder that directly contains lab.py. |
 | where or command -v finds no FPGA compiler | Locate the suite's activation file and bin directory. Activate the suite in the terminal that will launch the lab. |
 | Ubuntu reports an executable format or loader error | Compare uname -m and the executable in libexec with file -L. Choose linux-arm64 for aarch64 and linux-x64 for x86_64. Then run yosys -V. |
 | Python runs but miniterm cannot import serial | Check which interpreter launched it. On Ubuntu invoke /usr/bin/python3 for the distribution's python3-serial package. |
@@ -380,3 +398,5 @@ Keep four facts with your first waveform. Record the host and architecture, the 
 ## Alchitry Io V2 on Cu V2 and Au V2
 
 The [Io V2 workbook](IO_V2.md) uses the Icarus simulation and GTKWave installation above. For Cu, also install the iCE40 build tools. For Au, select Artix-7 device support in the x64 Vivado installation. Use the x64 Alchitry Loader for the matching BIN. No V2 expansion board is needed to run the simulation. For the bench exercises, unplug all power before moving the Io V2 between the two base boards.
+
+A Git checkout of this revision writes `tools/task.cmd` with Windows CRLF line endings. If a browser-extracted copy gives a task-launch error, run `py -3 lab.py sim all` in the activated Windows Command Prompt to check the simulator directly. The separate edition ZIP includes the CRLF launcher.

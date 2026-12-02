@@ -65,7 +65,7 @@ At 12 MHz the time between like clock edges is about 83.33 ns. The reported limi
 
 ## Run the heartbeat experiment
 
-In VS Code open the extracted fpga-labs folder. Activate OSS CAD Suite in the terminal as described in Chapter 3. The commands below simulate the tick, build the stock iCEstick heartbeat, then route one mapped netlist four times. The helper creates a fresh run directory under build/eda-study and prints its name. Each case has its own pins.pcf and route.log.
+In VS Code open the companion folder containing lab.py. Activate OSS CAD Suite in the terminal as described in Chapter 3. The commands below simulate the tick, build the stock iCEstick heartbeat, then route one mapped netlist four times. The helper creates a fresh run directory under build/eda-study and prints its name. Each case has its own pins.pcf and route.log.
 
 **Native x64 Windows, Command Prompt**
 
@@ -106,11 +106,11 @@ The helper passes the same net.json to every run. All four use iCE40HX1K, packag
 | tight-clock | Request 500 MHz in the clock constraints | The final timing check fails the 2 ns target. |
 | swapped-leds | Exchange pins 98 and 99, keeping 12 MHz | Route and timing pass. The pin assignment predicts exchanged LED roles. |
 
-**Exercise 1.** Open the impossible-pin log. The first useful diagnostic names pin 999. A later line says that loading the PCF failed. Explain why changing rtl/tick.v cannot make 999 a legal pin on this package. Identify the file you would correct in a real project.
+**Exercise 2.1.** Open the impossible-pin log. Which message identifies the first error? Trace it to a file you can correct. Could changing rtl/tick.v make pin 999 a valid package pin?
 
-**Exercise 2.** Open the tight-clock log and find the final frequency line. Compare it with the final line for the reference clock. Look for the target as well as the achieved estimate. Changing a constraint edits the design requirement. To change the operating frequency on real hardware, the clock source or clock-generation circuitry would also have to change.
+**Exercise 2.2.** Compare the final frequency lines from reference and tight-clock. Record the target and achieved frequency for each. What, if anything, did editing the constraint change on the physical board?
 
-**Exercise 3.** Compare pins.pcf in reference and swapped-leds. Trace led[1] from its constant high in the netlist to the schematic. On the stock board pin 98 feeds D2, while pin 99 feeds D1. Under the altered constraints D1 should stay on and D2 should blink. Both assignments are legal. A physical observation would test that prediction. The companion keeps this exercise at the routing stage. ([source 4](#source-4))
+**Exercise 2.3.** Compare pins.pcf in reference and swapped-leds. Follow the constant led[1] and the toggling led[0] to their package pins and LEDs. Which LED should stay on in each case? What would confirm the prediction on a board? ([source 4](#source-4))
 
 The stock and swapped assignments both used 42 logic cells and reported 164.50 MHz in the recorded run. Those matching figures describe resource use and timing. They say nothing about which lamp the user saw. The two LED assignments in the PCF distinguish the configurations. The companion records the runs in evidence/eda/experiment.txt. The four outcomes agreed on native x64 Linux and on the Linux ARM64 tools under QEMU emulation.
 
@@ -235,3 +235,11 @@ Later, a RISC-V processor adds another software build. Its assembler or compiler
 <a id="source-41"></a>
 
 **41.** [UG904 implementation](https://docs.amd.com/r/en-US/ug904-vivado-implementation/Similarities-and-Differences-Between-Project-Mode-and-Non-Project-Mode) · [UG906 timing path details](https://docs.amd.com/r/en-US/ug906-vivado-design-analysis/Timing-Path-Details)
+
+## Answers to the Chapter 2 exercises
+
+**2.1** Pin 999 does not exist on this package. The later PCF-load error follows from that first diagnostic. Inspect the case’s `pins.pcf` and compare it with `boards/icestick.pcf` and the board documentation. A change to the counter cannot create a package pin.
+
+**2.2** The reference requests 12 MHz and the tight case 500 MHz. In the recorded run each estimates 164.50 MHz. The tool passes the first target and fails the second. The stock oscillator continues to supply 12 MHz.
+
+**2.3** The stock assignments put constant `led[1]` on pin 98 (D2) and toggling `led[0]` on pin 99 (D1). Exchanging the pins predicts steady D1 and blinking D2. Both routes meet timing. Observe the marked LEDs on a programmed board to check the prediction.

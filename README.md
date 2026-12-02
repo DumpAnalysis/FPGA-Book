@@ -5,7 +5,13 @@ The companion address is [github.com/DumpAnalysis/FPGA-Book](https://github.com/
 
 For a fresh laptop, start with [Obtaining and installing the tools](SETUP.md). The first check runs without a board. The book’s two opening primers introduce electronics and waveforms for readers with a programming background.
 
-Extract the edition ZIP and open the folder containing **lab.py**, **rtl** and **.vscode** in VS Code. Choose the setup for the computer that runs the FPGA tools.
+With Git installed, run the following command from the directory in which you want to keep the project. It creates a folder named `fpga-labs`.
+
+```text
+git clone https://github.com/DumpAnalysis/FPGA-Book.git fpga-labs
+```
+
+For a browser download, choose **Code → Download ZIP** on GitHub and extract `FPGA-Book-main`. Open that folder, or rename it `fpga-labs` to match the commands below. If you received the separate book-edition ZIP, extract it and open its `fpga-labs` folder. In every case, open the directory that directly contains `lab.py`, `rtl`, `sim` and `.vscode`.
 
 | Working environment | VS Code on Windows | OSS CAD Suite archive |
 | --- | --- | --- |
@@ -48,7 +54,7 @@ For VS Code choose **Terminal → Run Task** in the native Windows window or in 
 - `python3 firmware/build.py asm` on Ubuntu or `py -3 firmware\build.py asm` on Windows builds with the host’s bare-metal GNU toolchain. Use `c` for the alternate C image. For native Windows install xPack as described in SETUP.md.
 - `bash firmware/build.sh asm` rebuilds the baseline using a bare-metal GNU RV32-capable compiler and compares the result to the supplied image. `bash firmware/build.sh c` builds the alternate C image. Use `sim soc --image build/firmware-c/firmware.hex` or `build cu soc --image build/firmware-c/firmware.hex` after lab.py. The assembly-specific reference trace runs only for the default image.
 
-## Alchitry Io V2 exercises
+## Alchitry Io V2 experiments
 
 Follow [Four experiments with the Alchitry Io V2](IO_V2.md) once on Cu V2 and again on Au V2. Use one Io V2 per run. In VS Code choose **FPGA: simulate Io V2**, or run `python3 lab.py sim io` in either WSL2 architecture. On native x64 Windows use `py -3 lab.py sim io`. The scan waveform, the 65-pin connector map, board build commands, fault injection and blank bench sheet are included. Read the Au part marking to choose the matching Vivado target.
 
@@ -70,3 +76,5 @@ Open any waveform with its matching saved list. For example, run `python3 lab.py
 Run `python3 tools/inspect_rtl.py lint`, `python3 tools/inspect_rtl.py implicit` and `python3 tools/inspect_rtl.py draw` from an activated suite terminal. Read [EDA.md](EDA.md) for what the width warnings mean and how to inspect the two circuit graphs.
 
 [The 27 November Linux x64 build record](evidence/suite-20261127-x64/README.md) contains the eight route reports, the comparison with distributed bitstream digests and the captured Chapter 16 waveform. The board-specific XDC now carries the seven configuration properties used by the Alchitry 2.0.63 builder for both Au V2 parts. Local Vivado reports and bench records are still required.
+
+The [Cu blink cross-platform check](evidence/cu-blink-recheck.md) gives the measured x64 and emulated ARM64 results, both full image hashes, and the experiment that isolates the difference to the place-and-route run.

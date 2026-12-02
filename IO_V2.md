@@ -28,7 +28,7 @@ Component-side view with the logo upright. Each lower bank has eight LEDs above 
 
 The 24 small Io LEDs always follow the switches, whichever view is selected. Press one button at a time. Base LED 5 is a fixed marker for this design. LEDs 0 through 4 on the base indicate held buttons in the table’s order. Base LED 6 reports a bus fault and LED 7 a processor trap.
 
-Open the extracted fpga-labs folder in VS Code. In Terminal, Run Task, choose “FPGA: simulate Io V2”. From a shell already set up using Chapter 3, the equivalent command is one of the following. Each invocation compiles the RTL and writes the simulated waveform and scan table under build/sim-io.
+Open the companion folder containing lab.py in VS Code. In Terminal, Run Task, choose “FPGA: simulate Io V2”. From a shell already set up using Chapter 3, the equivalent command is one of the following. Each invocation compiles the RTL and writes the simulated waveform and scan table under build/sim-io.
 
 ```
 py -3 lab.py sim io
@@ -49,9 +49,9 @@ The Cu build reads boards/cu_io.pcf. The Au build combines boards/au.xdc for the
 
 On the x64 Windows laptop, use Alchitry Loader with the matching build/cu-io/design.bin, build/au35-io/design.bin or build/au50-io/design.bin. Use Flash for Cu. For a first Au trial, load to RAM, which loses its contents on a power cycle. A flash write replaces the stored image. A copied BIN must have the same SHA-256 at both ends. After loading, release base reset and look for base LED 5.
 
-## Exercise 1. Trace a switch all the way to an LED
+## Experiment 1. Trace a switch all the way to an LED
 
-A switch in its active position presents a logic one. On this V2 board a pull-down resistor gives an open switch a defined zero. Two flip-flops in series sample each switch into the FPGA clock domain. The parallel output drives the 24 discrete LEDs, where one lights an LED. The display uses different polarity, which we will examine in Exercise 3. [Hardware sources](#hardware-sources)
+A switch in its active position presents a logic one. On this V2 board a pull-down resistor gives an open switch a defined zero. Two flip-flops in series sample each switch into the FPGA clock domain. The parallel output drives the 24 discrete LEDs, where one lights an LED. The display uses different polarity, which we will examine in Experiment 3. [Hardware sources](#hardware-sources)
 
 1. Reset the base and set all switches off. Expect all 24 small Io LEDs dark and the display at 0000. Turn on just one switch in the rightmost bank. Use the ON marking as a guide. Record which LED lights and the value on the display. Move the single one through all 24 positions, returning the previous switch to off each time.
 2. Turn all 24 switches on. Walk a single zero through the same positions. A stuck-low LED can pass the all-off check. A stuck-high LED can pass the all-on check. Keep a separate record for each direction.
@@ -73,7 +73,7 @@ The connector name identifies the same contact on both stacks. Each base routes 
 assign io_led = dip_sync ^ 24'h000080;
 ```
 
-## Exercise 2. Separate a press, a held level and a snapshot
+## Experiment 2. Separate a press, a held level and a snapshot
 
 Software can count keyboard events while a key remains held. In this circuit we build the distinction ourselves. A button starts as a voltage. The synchronizer samples it, the debouncer accepts a stable change, and a one-clock pulse marks the accepted press. The held level lasts until a debounced release. The counter consumes the pulse. A base LED displays the level.
 
@@ -89,7 +89,7 @@ Two windows from the recorded Center-button trace. A two-clock pulse is discarde
 
 A snapshot captures the switch word the clock sees on one edge. Each switch has its own synchronizer. Moving several mechanical switches creates intermediate words. Set the entire word, wait until the live indication settles, and then press Left. If the saved value looks unexpected, write down the last stable live word before changing the design.
 
-## Exercise 3. Read the bus behind four steady digits
+## Experiment 3. Read the bus behind four steady digits
 
 Press Up and set the low switch banks to 12 and 48. You see 1248, although the four digits share eight segment wires. The controller selects one digit at a time. A low digit-select bit enables that digit. A low segment bit lights that segment in the enabled digit. Segment bits 0 through 6 are a through g and bit 7 controls the decimal point. [Hardware sources](#hardware-sources)
 
@@ -124,7 +124,7 @@ The simulated frame uses eight clocks per digit. The board design sets 25,000 cl
 
 The VCD establishes digital ordering inside the model. A bench observation adds information about the real connector, LED brightness and driver switching. Keep the scan table and a photograph or written description together when the two observations differ.
 
-## Exercise 4. Diagnose two programs that both print OK
+## Experiment 4. Diagnose two programs that both print OK
 
 The healthy program adds the numbers 1 through 5. It writes the sum to a memory-mapped LED register, then sends the constants 4F, 4B and 0A over UART. The display’s Right view reads the register. The serial message does not depend on the sum.
 
