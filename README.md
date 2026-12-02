@@ -78,3 +78,7 @@ Run `python3 tools/inspect_rtl.py lint`, `python3 tools/inspect_rtl.py implicit`
 [The 27 November Linux x64 build record](evidence/suite-20261127-x64/README.md) contains the eight route reports, the comparison with distributed bitstream digests and the captured Chapter 16 waveform. The board-specific XDC now carries the seven configuration properties used by the Alchitry 2.0.63 builder for both Au V2 parts. Local Vivado reports and bench records are still required.
 
 The [Cu blink cross-platform check](evidence/cu-blink-recheck.md) gives the measured x64 and emulated ARM64 results, both full image hashes, and the experiment that isolates the difference to the place-and-route run.
+
+## License
+
+Original companion material uses the [PolyForm Strict License 1.0.0](LICENSE.md). The author also permits private, noncommercial changes to first-party files required by the book’s exercises. This additional permission does not grant redistribution rights. The bundled PicoRV32 core retains its [ISC License](vendor/COPYING).
